@@ -88,7 +88,7 @@ class TestBooksCollector:
         assert 'Кричащий дом' not in children_books
 
     def test_add_to_favorites(self, collector):
-        """Тестирование добавления книг в избранное"""
+        """Тестирование фильтрации детских книг - исключаются жанры с возрастным рейтингом ('Ужасы', 'Детективы')"""
         collector.add_new_book('Звездная пыль')
         collector.add_new_book('Осколки времени')
 
