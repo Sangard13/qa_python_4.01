@@ -47,14 +47,21 @@ class TestBooksCollector:
         collector.set_book_genre('Исчезнувшая комната', 'Фантастика')
         assert 'Исчезнувшая комната' not in collector.books_genre
 
-    def test_get_book_genre_functionality(self, collector):
-        """Тестирование получения жанра книги"""
+    def test_get_book_genre_book_with_genre(self, collector):
+        """Тестирование метода get_book_genre для книги с установленным жанром"""
         collector.add_new_book('Ночной цирк')
-        collector.add_new_book('Соляной путь')
         collector.set_book_genre('Ночной цирк', 'Фантастика')
 
         assert collector.get_book_genre('Ночной цирк') == 'Фантастика'
+
+    def test_get_book_genre_book_without_genre(self, collector):
+        """Тестирование метода get_book_genre для книги без жанра"""
+        collector.add_new_book('Соляной путь')
+
         assert collector.get_book_genre('Соляной путь') == ''
+
+    def test_get_book_genre_nonexistent_book(self, collector):
+        """Тестирование метода get_book_genre для несуществующей книги"""
         assert collector.get_book_genre('Невидимый город') is None
 
     def test_get_books_with_specific_genre(self, collector):
@@ -73,7 +80,7 @@ class TestBooksCollector:
         assert 'Огненная душа' in fantasy_books
 
     def test_get_books_for_children(self, collector):
-        """Тестирование фильтрации книг для детей"""
+        """Тестирование фильтрации детских книг - исключаются жанры с возрастным рейтингом ('Ужасы', 'Детективы')"""
         collector.add_new_book('Лунный жемчуг')
         collector.add_new_book('Кричащий дом')
         collector.add_new_book('Радужные сны')
@@ -87,19 +94,34 @@ class TestBooksCollector:
         assert 'Радужные сны' in children_books
         assert 'Кричащий дом' not in children_books
 
-    def test_add_to_favorites(self, collector):
-        """Тестирование фильтрации детских книг - исключаются жанры с возрастным рейтингом ('Ужасы', 'Детективы')"""
+    def test_add_book_in_favorites_valid_books(self, collector):
+        """Тестирование метода add_book_in_favorites с валидными книгами"""
         collector.add_new_book('Звездная пыль')
         collector.add_new_book('Осколки времени')
 
         collector.add_book_in_favorites('Звездная пыль')
         collector.add_book_in_favorites('Осколки времени')
-        collector.add_book_in_favorites('Звездная пыль')  # Дубликат
-        collector.add_book_in_favorites('Забытая мелодия')  # Несуществующая
 
         assert len(collector.favorites) == 2
         assert 'Звездная пыль' in collector.favorites
         assert 'Осколки времени' in collector.favorites
+
+    def test_add_book_in_favorites_duplicate_not_added(self, collector):
+        """Тестирование метода add_book_in_favorites - дубликаты не добавляются"""
+        collector.add_new_book('Звездная пыль')
+
+        collector.add_book_in_favorites('Звездная пыль')
+        collector.add_book_in_favorites('Звездная пыль')  # Дубликат
+
+        assert len(collector.favorites) == 1
+        assert collector.favorites.count('Звездная пыль') == 1
+
+    def test_add_book_in_favorites_nonexistent_book_not_added(self, collector):
+        """Тестирование метода add_book_in_favorites - несуществующая книга не добавляется"""
+        collector.add_book_in_favorites('Забытая мелодия')  # Несуществующая
+
+        assert 'Забытая мелодия' not in collector.favorites
+        assert len(collector.favorites) == 0
 
     def test_delete_from_favorites(self, collector):
         """Тестирование удаления книг из избранного"""

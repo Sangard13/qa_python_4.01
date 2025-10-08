@@ -1,15 +1,19 @@
 # qa_python
 Тесты для BooksCollector
 
-test_add_new_book_various_cases - проверяет добавление книг с разными названиями (валидные/невалидные)
-test_add_duplicate_book_not_added - проверяет, что дубликаты не добавляются
-test_set_book_genre_various_cases - проверяет установку разных жанров (валидные/невалидные)
-test_set_genre_to_nonexistent_book - проверяет установку жанра несуществующей книге
-test_get_book_genre_functionality - проверяет получение жанра книги (с жанром/без/несуществующая)
-test_get_books_with_specific_genre - проверяет фильтрацию книг по жанру
-test_get_books_for_children - проверяет отбор детских книг (без возрастного рейтинга)
-test_add_to_favorites - проверяет добавление в избранное (дубликаты/несуществующие)
-test_delete_from_favorites - проверяет удаление из избранного
-test_get_favorites_list - проверяет получение списка избранного
-test_get_books_genre - проверяет получение всего словаря книг
-test_comprehensive_workflow - проверяет полный цикл работы приложения
+test_add_new_book_various_cases - добавление книг с разными названиями (валидные/невалидные)
+test_add_duplicate_book_not_added - защита от дубликатов при добавлении книг
+test_set_book_genre_various_cases - установка разных жанров (валидные/невалидные)
+test_set_genre_to_nonexistent_book - установка жанра несуществующей книге
+test_get_book_genre_book_with_genre - получение жанра книги с установленным жанром
+test_get_book_genre_book_without_genre - получение жанра книги без жанра
+test_get_book_genre_nonexistent_book - получение жанра несуществующей книги
+test_get_books_with_specific_genre - фильтрация книг по определенному жанру
+test_get_books_for_children - отбор детских книг (исключая возрастные жанры)
+test_add_book_in_favorites_valid_books - добавление валидных книг в избранное
+test_add_book_in_favorites_duplicate_not_added - защита от дубликатов в избранном
+test_add_book_in_favorites_nonexistent_book_not_added - добавление несуществующей книги в избранное
+test_delete_from_favorites - удаление книги из избранного
+test_get_favorites_list - получение списка избранных книг
+test_get_books_genre - получение всего словаря книг с жанрами
+test_comprehensive_workflow - комплексная проверка всего рабочего процесса
